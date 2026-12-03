@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #173b5c;
+  --royal: #2869b2;
+  --aqua: #28b8c5;
+  --silver: #b6c1cc;
+  --copper: #c98250;
+  --ice: #edf3f7;
+  --warm-white: #fafaf7;
+  --slate: #293746;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--warm-white);
+    color: var(--slate);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--warm-white);
+    color: var(--slate);
+    font-weight: 400;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Borderless editorial CTA with animated underline and arrow glide */
+.cta-borderless {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.625rem 0;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-borderless::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.15rem;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  transform: scaleX(0.32);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-borderless:hover::after,
+.cta-borderless:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.cta-borderless .cta-arrow {
+  display: inline-block;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-borderless:hover .cta-arrow,
+.cta-borderless:focus-visible .cta-arrow {
+  transform: translateX(6px);
+}
+
+/* Subtle architectural ambient light drift on coastal & hydraulic bands */
+@keyframes hydraulicDrift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.ambient-hydraulic-band {
+  background: linear-gradient(
+    118deg,
+    #173b5c 0%,
+    #1e4b73 36%,
+    #2869b2 68%,
+    #173b5c 100%
+  );
+  background-size: 220% 220%;
+  animation: hydraulicDrift 18s ease infinite;
+}
+
+.ambient-ice-band {
+  background: linear-gradient(
+    120deg,
+    #edf3f7 0%,
+    #fafaf7 50%,
+    #e5eef5 100%
+  );
+  background-size: 200% 200%;
+  animation: hydraulicDrift 22s ease infinite;
+}
+
+/* Pure nav link underline */
+.nav-editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.2rem;
+  width: 100%;
+  height: 2px;
+  background-color: #28b8c5;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-editorial-link:hover::after,
+.nav-editorial-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Architectural hairline form input */
+.field-editorial {
+  width: 100%;
+  border: 0;
+  border-bottom: 1.5px solid var(--silver);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.875rem 0 0.625rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.9375rem;
+  color: var(--navy);
+  transition: border-color 180ms ease;
+}
+
+.field-editorial::placeholder {
+  color: #6b7d8e;
+}
+
+.field-editorial:focus {
+  outline: none;
+  border-bottom-color: var(--royal);
+}
+
+/* Logo emblem circular seal so black perimeter blends cleanly as an intentional dark badge */
+.brand-emblem-seal {
+  border-radius: 9999px;
+  background-color: #050709;
+  box-shadow: 0 6px 24px rgba(23, 59, 92, 0.28);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ambient-hydraulic-band,
+  .ambient-ice-band {
+    animation: none;
+  }
+  .cta-borderless::after,
+  .cta-borderless .cta-arrow,
+  .nav-editorial-link::after {
+    transition: none;
+  }
+}
